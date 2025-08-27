@@ -24,45 +24,5 @@ export const INGREDIENTES: Ingrediente[] = [
     id: 4,
     nombre: "Tomate",
     url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },{
-    id: 4,
-    nombre: "Tomate",
-    url: "/tomate.png",
-  },
+  }
 ]

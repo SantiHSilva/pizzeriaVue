@@ -37,6 +37,7 @@
                     'border-t-2' : INGREDIENTES[0].id === ingrediente.id
                   }
                 "
+                @click="deleteIngrediente(ingrediente)"
               >
                 <img :src="ingrediente.url" alt="" class="w-12 h-12 object-cover rounded-full mr-4" />
                 <div class="flex flex-col">
@@ -96,6 +97,7 @@
                   'border-t-2' : INGREDIENTES[0].id === ingrediente.id
                 }
               "
+              @click="addNewIngrediente(ingrediente)"
             >
               <img :src="ingrediente.url" alt="" class="w-12 h-12 object-cover rounded-full mr-4" />
               <div class="flex flex-col">
@@ -105,7 +107,9 @@
           </template>
         </section>
 
-        <section class="flex items-center justify-center p-4">
+        <section class="flex items-center justify-center p-4"
+          @click="sendPizza()"
+        >
           <button class="cursor-pointer bg-blue-500 text-white text-xl px-4 py-5 rounded hover:bg-blue-600 w-full">Entregar Pizza</button>
         </section>
 
@@ -115,6 +119,7 @@
 </template>
 
 <script lang="ts">
+import { toast } from 'vue3-toastify';
 import { INGREDIENTES, type Ingrediente } from './constants';
 import { crearCliente, type Cliente } from './utils';
 
@@ -133,6 +138,51 @@ export default {
     this.clientes.push(nuevoCliente);
     this.clienteActual = nuevoCliente;
     console.log(this.clienteActual);
+    toast.info('¡Ha llego un nuevo cliente a chambear!')
+  },
+
+  methods: {
+    addNewIngrediente(ingrediente: Ingrediente){
+      // Ver si existe el ingrediente en la lista
+      const existe = this.ingredientesSeleccionados.find(i => i.id === ingrediente.id);
+      if(existe){
+        toast.warning('El ingrediente ya fue añadido');
+        return;
+      }
+      this.ingredientesSeleccionados.push(ingrediente);
+    },
+
+    deleteIngrediente(ingrediente: Ingrediente){
+      this.ingredientesSeleccionados = this.ingredientesSeleccionados.filter(i => i.id !== ingrediente.id);
+    },
+
+    sendPizza(){
+      // Ver si hay cliente
+      if(!this.clienteActual) {
+        toast.error('No hay cliente actual, a quién le vas a entregar eso');
+        return;
+      }
+
+      // Hay que ver si los ingredientes corresponden a los que quiere el cliente
+      const ingredientesCliente = this.clienteActual.ingredientes;
+      const ingredientesSeleccionados = this.ingredientesSeleccionados;
+      const ingredientesCorrectos = ingredientesCliente.every(ingrediente => 
+        ingredientesSeleccionados.some(i => i.id === ingrediente.id)
+      );
+
+      if(ingredientesCorrectos && ingredientesSeleccionados.length === ingredientesCliente.length){
+        toast.success('¡Pizza entregada correctamente! 🎉');
+        // Limpiar los ingredientes seleccionados
+        this.ingredientesSeleccionados = [];
+        // Crear un nuevo cliente
+        const nuevoCliente : Cliente = crearCliente({media: 10});
+        this.clientes.push(nuevoCliente);
+        this.clienteActual = nuevoCliente;
+        toast.info('¡Ha llego un nuevo cliente a chambear!');
+      } else {
+        toast.error('Los ingredientes no son correctos, revisa bien la orden');
+      }
+    }
   }
 };
 
